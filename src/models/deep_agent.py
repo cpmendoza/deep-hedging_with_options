@@ -428,8 +428,8 @@ class DeepAgent(object):
 
             model_saved = 0
             # 4) Test if best epoch so far on valid set; if so, save model parameters.
-            if((self.loss_epochs[epoch,1] < valid_loss_best)): #& (self.loss_epochs[epoch,1]>0)
-                valid_loss_best = self.loss_epochs[epoch,1]
+            if((self.loss_epochs[epoch,1]+self.loss_epochs[epoch,5] < valid_loss_best)): #& (self.loss_epochs[epoch,1]>0)
+                valid_loss_best = self.loss_epochs[epoch,1]+self.loss_epochs[epoch,5]
                 self.saver.save(sess, self.model_name + '.ckpt')
                 model_saved = 1
                 
